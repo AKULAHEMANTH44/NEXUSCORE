@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">NexusCore</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="auth_tagline">Real-time Cloud Command Interface</string>
+    <string name="auth_subtitle">Authenticated telemetry, live Firestore push sync, WebSocket relay, and holographic core diagnostics.</string>
+    <string name="nav_dashboard">Core</string>
+    <string name="nav_modules">Modules</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_stream">Stream</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_replay_boot">Replay Sequence</string>
+    <string name="action_deploy_module">Deploy Module</string>
+    <string name="action_broadcast_alert">Broadcast Alert</string>
+    <string name="action_mark_all_read">Mark All Read</string>
+    <string name="action_initialize_core">Initialize Subsystems</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="status_live_sync">LIVE SYNC</string>
+    <string name="empty_modules_title">No Subsystems Deployed</string>
+    <string name="empty_modules_body">Deploy your first cloud module or initialize the core telemetry stack to begin live monitoring.</string>
+    <string name="empty_alerts_title">All Channels Clear</string>
+    <string name="empty_alerts_body">Real-time events from Firestore, Auth, Core, and WebSocket relays appear here instantaneously.</string>
+    <string name="empty_commands_title">No Command Telemetry Yet</string>
+    <string name="empty_commands_body">Trigger a boot sequence, connect a WebSocket relay, or send a live command to record real-time logs.</string>
+    <string name="ws_hint_url">wss://your-relay.example.com/ws</string>
+    <string name="ws_disclaimer">Uses real OkHttp WebSocket connections alongside Firestore live snapshot push streams.</string>
+</resources>

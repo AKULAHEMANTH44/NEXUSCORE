@@ -1,0 +1,6 @@
+{
+  "name": "NexusCore",
+  "description": "Real-time cloud HUD command dashboard with animated holographic core, live Firestore sync, Google Sign-In, instant notifications, and dark/light themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator profile and HUD display preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Operator display name (1 to 60 characters)."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["DARK", "LIGHT", "SYSTEM"],
+          "description": "Selected theme mode."
+        },
+        "coreMode": {
+          "type": "string",
+          "enum": ["CYAN", "GOLD"],
+          "description": "Holographic core palette mode matching the HUD sequence."
+        },
+        "hudStage": {
+          "type": "string",
+          "enum": ["BOOT", "RETICLE", "GLOBE", "HELIX", "PANORAMA", "ECLIPSE", "VORTEX"],
+          "description": "Active holographic animation stage."
+        },
+        "wsEndpoint": {
+          "type": "string",
+          "description": "Optional custom wss:// WebSocket relay endpoint URL (up to 240 characters)."
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether real-time alert banners are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "themeMode",
+        "coreMode",
+        "hudStage",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemModule": {
+      "title": "SystemModule",
+      "description": "Monitored cloud or telemetry module displayed in the HUD command dashboard.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "Module name (1 to 48 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["CORE", "NETWORK", "DATABASE", "SECURITY", "STREAM"],
+          "description": "Subsystem classification."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPERATIONAL", "SYNCING", "STANDBY", "ALERT"],
+          "description": "Current live status."
+        },
+        "loadPercent": {
+          "type": "integer",
+          "description": "Utilization load percentage between 0 and 100."
+        },
+        "latencyMs": {
+          "type": "integer",
+          "description": "Measured latency in milliseconds (0 to 9999)."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the module is actively monitored."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional operational note (up to 200 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "status",
+        "loadPercent",
+        "latencyMs",
+        "enabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HudNotification": {
+      "title": "HudNotification",
+      "description": "Real-time notification event synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short notification headline (1 to 60 characters)."
+        },
+        "message": {
+          "type": "string",
+          "description": "Notification body text (1 to 240 characters)."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["INFO", "SUCCESS", "WARNING", "CRITICAL"],
+          "description": "Visual severity level."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["CORE", "AUTH", "DATABASE", "WEBSOCKET", "SYSTEM"],
+          "description": "Source subsystem that emitted the event."
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Whether the notification has been read."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "message",
+        "severity",
+        "source",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommandLog": {
+      "title": "CommandLog",
+      "description": "Immutable audit log of commands and real-time stream messages.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "action": {
+          "type": "string",
+          "description": "Executed command or event name (1 to 64 characters)."
+        },
+        "target": {
+          "type": "string",
+          "description": "Target subsystem name (1 to 48 characters)."
+        },
+        "result": {
+          "type": "string",
+          "description": "Outcome summary (1 to 120 characters)."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["FIRESTORE", "WEBSOCKET", "HUD"],
+          "description": "Transport channel for the event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "action", "target", "result", "channel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user HUD settings and preferences."
+    },
+    "/users/{userId}/modules/{moduleId}": {
+      "schema": { "$ref": "#/entities/SystemModule" },
+      "description": "Per-user monitored cloud system modules."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/HudNotification" },
+      "description": "Per-user real-time notification feed."
+    },
+    "/users/{userId}/commands/{commandId}": {
+      "schema": { "$ref": "#/entities/CommandLog" },
+      "description": "Per-user real-time command and telemetry event log."
+    }
+  }
+}
